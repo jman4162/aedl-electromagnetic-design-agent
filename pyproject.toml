@@ -45,7 +45,9 @@ dev = [
 # Tier-3 tasks score system-level architectures; not needed for Tier 2.
 systems = [
     "phased-array-systems>=0.10,<1.0",
-    "opensatcom>=0.6,<1.0",
+    # 0.8 changes rain (R0.01 semantics, station latitude) and gas models;
+    # the t3 calibration predates it. Lift once recalibrated.
+    "opensatcom>=0.6,<0.8",
 ]
 # Tier-1 element tasks: antenna-cad synthesizes patch geometry from a
 # DesignSpec (and runs openEMS for the full-wave tier when installed).
